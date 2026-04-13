@@ -233,4 +233,4 @@ Unauthenticated visitors can browse the app in read-only mode:
 
 ---
 
-← [Architecture & Technical Design](Architecture-&-Technical-Design) | [Data-Driven Job Search Strategy →](/Data‐Driven-Job-Search-Strategy)
+← [Architecture & Technical Design](Architecture-&-Technical-Design) | [Data-Driven Job Search Strategy →](Data‐Driven-Job-Search-Strategy)
