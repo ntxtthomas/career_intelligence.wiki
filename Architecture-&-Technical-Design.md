@@ -189,4 +189,4 @@ current_or_demo_user.star_stories
 
 ---
 
-← [Back to README](../README.md) | [Features & Usage Guide →](Features-&-Usage-Guide)
+← [Back to README](../#career-intelligence) | [Features & Usage Guide →](Features-&-Usage-Guide)
