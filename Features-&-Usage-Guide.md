@@ -1,5 +1,3 @@
-# Features & Usage Guide
-
 A walkthrough of every major feature in Career Intelligence, from the analytics dashboard to interview prep guides.
 
 ---
