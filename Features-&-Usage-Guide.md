@@ -27,7 +27,6 @@ The root page (`/dashboard`) provides a real-time overview of your job search:
 ### Weekly Tracking
 
 - 4-week rolling view of application activity
-- TWC (Terry's Work Calendar) week structure for personal cadence tracking
 
 ---
 
