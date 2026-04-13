@@ -110,4 +110,4 @@ _Enhancements will be moved here as they are completed._
 
 ---
 
-← [Data-Driven Job Search Strategy](Data-Driven-Job-Search-Strategy) | [Back to README](../README.md)
+← [Data-Driven Job Search Strategy](Data-Driven-Job-Search-Strategy) | [Back to README](../#career-intelligence)
