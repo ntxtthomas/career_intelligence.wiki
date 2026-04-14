@@ -1,3 +1,5 @@
+# Architecture & Technical Design
+
 Career Intelligence is a Rails 8 monolith built on PostgreSQL, using Hotwire for frontend interactivity and a service-oriented backend for analytics. This page covers the domain model, multi-role system, service layer, database design, and authorization model.
 
 ---
@@ -171,8 +173,11 @@ current_or_demo_user.star_stories
 ## Frontend Architecture
 
 - **Hotwire (Turbo + Stimulus)** — SPA-like page transitions without a JavaScript framework
+- **Tailwind CSS 4** — Utility-first CSS framework with custom component layer for dashboard grids and role-focus layouts
+- **Responsive Design** — Adaptive layouts via Tailwind breakpoints (`md:`, `lg:`), hidden columns on mobile, viewport-relative table heights
 - **Importmap** — ES module loading without a bundler (no Webpack/esbuild)
 - **Propshaft** — Modern asset pipeline (replaces Sprockets)
+- **PWA** — Installable web app with service worker (cache-first static assets, network-first HTML), web app manifest, and mobile meta tags
 - **Role-specific form partials** — Each role type renders different form fields dynamically
 - **Technology checkboxes** — Grouped by category for opportunity forms
 
