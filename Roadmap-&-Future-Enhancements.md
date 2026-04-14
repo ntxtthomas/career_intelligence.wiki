@@ -1,16 +1,6 @@
+# Roadmap & Future Enhancements
+
 Planned improvements for Career Intelligence, roughly prioritized by impact and feasibility.
-
----
-
-## In Progress
-
-### PWA (Progressive Web App)
-
-**Goal:** Access and use Career Intelligence on mobile devices without a native app.
-
-**Status:** PWA view scaffolding exists in `app/views/pwa/` (routes currently commented out). Needs service worker registration, manifest configuration, and mobile-responsive styling refinements.
-
-**Why:** Quick reference to STAR stories, resource sheets, and interview prep guides while on the go — especially useful immediately before interviews.
 
 ---
 
@@ -106,7 +96,27 @@ Planned improvements for Career Intelligence, roughly prioritized by impact and 
 
 ## Completed Enhancements
 
-_Enhancements will be moved here as they are completed._
+### PWA (Progressive Web App)
+
+**Completed:** April 2026
+
+Career Intelligence is now installable as a Progressive Web App on mobile and desktop:
+
+- **Web App Manifest** — App name, icons (192px + 512px), standalone display mode, theme colors
+- **Service Worker** — Cache-first for static assets, network-first for HTML, automatic cache versioning
+- **Service Worker Registration** — Auto-registered on page load
+- **Mobile Meta Tags** — Apple and Android web-app-capable tags, theme color, touch icons
+
+### Responsive Design & Tailwind CSS 4
+
+**Completed:** April 2026
+
+Full mobile-responsive refactoring using Tailwind CSS 4 utility classes:
+
+- **Dashboard** — Row-based layout: KPI stat cards → Applications by Week → Tech Skills + Source Distribution → Focus Areas by Role Type, all with responsive grid breakpoints
+- **Index Tables** — Secondary columns hidden on small screens (`hidden md:table-cell`) across all five index views (Contacts, Opportunities, Interview Sessions, Resource Sheets, STAR Stories)
+- **Sticky Table Headers** — All index tables have fixed headers with scrollable data and viewport-relative heights (60vh → 70vh → 80vh)
+- **CI Pipeline** — Tailwind build step added to GitHub Actions workflow
 
 ---
 
