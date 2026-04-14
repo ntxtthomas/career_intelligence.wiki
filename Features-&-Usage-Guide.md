@@ -1,32 +1,39 @@
+# Features & Usage Guide
+
 A walkthrough of every major feature in Career Intelligence, from the analytics dashboard to interview prep guides.
 
 ---
 
 ## Dashboard
 
-The root page (`/dashboard`) provides a real-time overview of your job search:
+The root page (`/dashboard`) provides a real-time overview of your job search with a responsive row-based layout:
 
-### Metrics Cards
+### Row 1: KPI Stats
 
-- **Total Resumes Sent** — Count of all tracked opportunities
-- **Open Applications** — Opportunities with active status
-- **Total Assessed** — Opportunities that have been evaluated
+Three summary cards in a horizontal strip:
 
-### Role Distribution
+- **Total Applications Submitted** — Count of all tracked opportunities with an application date
+- **Total Open Applications** — Opportunities with active status (applied, interviewing)
+- **Assessed Opportunities** — Total opportunities tracked
 
-- Breakdown of opportunities by role type (Software Engineer, Sales Engineer, etc.)
-- Primary role identification via `RoleFocusAnalyzer`
-- Role-specific focus area recommendations
+### Row 2: Applications by Week
 
-### Technology Demand
+- 4-week rolling view of application activity in a full-width card
+- TWC (Texas Workforce Commission) week structure (Sunday–Saturday)
+- Color-coded: green for weeks meeting the 5-application target, red for below
+- Clickable cards link to filtered opportunity views for that week
 
-- **Top tech combinations** — Most common full-stack groupings (e.g., "Rails, React, PostgreSQL" → 8 jobs)
-- **Category breakdown** — Technology counts by category (Backend, Frontend, Database, etc.)
-- **Most in-demand technologies** — Top 15 individual technologies across all opportunities
+### Row 3: Insights
 
-### Weekly Tracking
+Side-by-side layout (3/5 + 2/5 width on large screens, stacked on mobile):
 
-- 4-week rolling view of application activity
+- **Top 4 Tech Skills to Focus On** — Role-specific technology recommendations from `RoleFocusAnalyzer`, with percentage and count data
+- **Source Distribution** — Horizontal bar chart showing where opportunities originate
+
+### Row 4: Focus Areas by Role Type
+
+- Grid of role-specific focus area cards for non-primary roles
+- Color-coded by role type with insight recommendations
 
 ---
 
