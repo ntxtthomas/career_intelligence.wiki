@@ -12,42 +12,9 @@ Planned improvements for Career Intelligence, roughly prioritized by impact and 
 
 **Why:** The sign-in page is the first impression for visitors. A professional login page strengthens the portfolio presentation and matches the quality of the rest of the app.
 
-### Dockerized Deployment
-
-**Goal:** Production-ready Docker deployment using the existing multi-stage Dockerfile and Kamal configuration.
-
-**Status:** The Dockerfile is complete (Ruby 3.4.6 slim image, jemalloc, non-root user, Thruster). `config/deploy.yml` exists for Kamal orchestration. Needs target server provisioning and deployment pipeline finalization.
-
-### Public Deployment
-
-**Goal:** Deploy to a public URL so visitors can experience the demo mode without running the app locally.
-
-**Status:** Infrastructure TBD. The demo mode is fully functional — unauthenticated visitors get read-only access to seed data.
-
-**URL:** TBD — will be updated here once deployed.
-
 ---
 
 ## Medium-Term
-
-### Enhanced GitHub Actions CI/CD
-
-**Goal:** Expand the current CI pipeline beyond security scanning, linting, and tests.
-
-**Current pipeline:**
-
-- Brakeman security scan
-- Importmap dependency audit
-- RuboCop linting
-- RSpec test suite with PostgreSQL service
-
-**Planned additions:**
-
-- Automated deployment on merge to `main` (via Kamal)
-- Code coverage reporting and thresholds
-- Database migration safety checks
-- Performance regression detection
-- Staging environment deployment on PR
 
 ### RAG / VectorDB Integration
 
@@ -95,6 +62,29 @@ Planned improvements for Career Intelligence, roughly prioritized by impact and 
 ---
 
 ## Completed Enhancements
+
+### Dockerized AWS Deployment
+
+**Completed:** April 2026
+
+Production deployment on AWS using Docker:
+
+- **EC2 (t3.micro)** — Multi-stage Docker build with jemalloc optimization and Thruster HTTP proxy
+- **RDS PostgreSQL** — Managed database in private subnet with automated backups
+- **ALB + ACM** — HTTPS termination with managed SSL certificate, HTTP→HTTPS redirect
+- **Route 53** — DNS for [mycareerintel.com](https://mycareerintel.com)
+- **ECR** — Private Docker image registry
+- **SSM** — Secure remote command execution (no SSH port exposure)
+
+### Enhanced GitHub Actions CI/CD
+
+**Completed:** April 2026
+
+Full CI/CD pipeline via GitHub Actions:
+
+- **CI jobs** (every push/PR): Brakeman security scan, importmap audit, RuboCop linting, RSpec test suite
+- **Deploy job** (manual `workflow_dispatch` trigger): Build Docker image → push to ECR → deploy to EC2 via SSM
+- Uses base64-encoded deploy script with Docker `--env-file` for secure secret handling
 
 ### PWA (Progressive Web App)
 
