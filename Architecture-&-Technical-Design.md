@@ -185,12 +185,41 @@ current_or_demo_user.star_stories
 
 ## Infrastructure
 
+### Rails 8 Solid Adapters
+
 - **Solid Queue** — Database-backed job queue (Rails 8 default, replaces Sidekiq/Redis)
 - **Solid Cache** — Database-backed cache store (Rails 8 default)
 - **Solid Cable** — Database-backed Action Cable adapter (Rails 8 default)
-- **Docker** — Multi-stage production build with jemalloc memory optimization
-- **Kamal** — Docker deployment orchestration
-- **Thruster** — HTTP caching and compression proxy
+
+### AWS Production Architecture
+
+```
+Route 53 (mycareerintel.com)
+  └─► ALB (HTTPS/443 via ACM certificate)
+        ├─► HTTP/80 → 301 redirect to HTTPS
+        └─► HTTPS/443 → EC2 Target Group
+              └─► EC2 t3.micro (Docker container, port 80)
+                    └─► RDS PostgreSQL (private subnet)
+```
+
+| Component      | Service               | Details                                                             |
+| -------------- | --------------------- | ------------------------------------------------------------------- |
+| DNS            | Route 53              | A-record alias to ALB                                               |
+| SSL/TLS        | ACM                   | Managed certificate for `mycareerintel.com` + `*.mycareerintel.com` |
+| Load Balancer  | ALB                   | HTTPS termination, HTTP→HTTPS redirect                              |
+| Compute        | EC2 (t3.micro)        | Docker container with multi-stage build, jemalloc, Thruster proxy   |
+| Database       | RDS PostgreSQL        | Private subnet, automated backups                                   |
+| Container Repo | ECR                   | Private Docker image registry                                       |
+| Remote Mgmt    | SSM (Systems Manager) | Secure remote command execution (no SSH needed)                     |
+
+### CI/CD Pipeline
+
+GitHub Actions workflow with manual deploy trigger (`workflow_dispatch`):
+
+1. **CI jobs** (run on every push/PR): Brakeman scan, importmap audit, RuboCop lint, RSpec tests
+2. **Deploy job** (manual trigger only): Build Docker image → push to ECR → SSM command to EC2 → pull image & restart container
+
+Deploy uses AWS SSM `send-command` with a base64-encoded script — avoids SSH port exposure and handles secrets safely via Docker `--env-file`.
 
 ---
 
