@@ -1,3 +1,5 @@
+# Data-Driven Job Search Strategy
+
 One of the core motivations behind Career Intelligence was turning job search activity into actionable data. Rather than relying on intuition about which skills to prioritize or which roles to pursue, the tracked data surfaced clear patterns that directed study time and resource allocation.
 
 ---
