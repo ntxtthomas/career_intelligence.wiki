@@ -212,6 +212,20 @@ Route 53 (mycareerintel.com)
 | Container Repo | ECR                   | Private Docker image registry                                       |
 | Remote Mgmt    | SSM (Systems Manager) | Secure remote command execution (no SSH needed)                     |
 
+### Observability
+
+| Tool      | Gem          | Purpose                                                                |
+| --------- | ------------ | ---------------------------------------------------------------------- |
+| Sentry    | sentry-rails | Exception tracking, error grouping, and alerting in staging/production |
+| AppSignal | appsignal    | Performance monitoring, throughput, error rates, and host metrics      |
+| Bullet    | bullet       | N+1 query and unused eager load detection (development only)           |
+
+- Sentry is configured via `config/initializers/sentry.rb` with DSN and environment sourced from env vars (`SENTRY_DSN`, `SENTRY_ENVIRONMENT`).
+- AppSignal is configured entirely via env vars (`APPSIGNAL_PUSH_API_KEY`, `APPSIGNAL_APP_NAME`, `APPSIGNAL_ENVIRONMENT`).
+- Bullet is enabled in `config/environments/development.rb` with browser alerts, Rails logger output, and page footer warnings.
+
+---
+
 ### CI/CD Pipeline
 
 GitHub Actions workflow with manual deploy trigger (`workflow_dispatch`):
