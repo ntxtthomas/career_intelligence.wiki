@@ -238,6 +238,25 @@ Unauthenticated visitors can browse the app in read-only mode:
 - Write operations (create, update, delete) are blocked and redirect to root with an alert
 - Useful for portfolio review — visitors can explore the full feature set without registering
 
+### Live Community Pulse (Public Sign-In Widget)
+
+The sign-in page includes a public one-tap pulse poll powered by Turbo Streams:
+
+- **Question prompt:** "What is hardest right now?"
+- **One-tap options:** Getting interviews, Passing screens, Salary negotiation, Storytelling
+- **Live updates:** Vote totals and recent activity update in real time without page refresh
+- **Micro-animation:** Updated totals/recent sections animate on each stream replacement
+- **Abuse guard:** Burst submissions are rate-limited per connection (5 submissions / 10 minutes)
+
+### Pulse Admin Readout
+
+Signed-in non-demo owner users can open `/admin/community-pulse` for a compact analytics view:
+
+- Today cards per topic
+- Today total vote count
+- 7-day daily breakdown table by topic
+- Access is blocked for demo users and unauthenticated visitors
+
 ---
 
 ← [Architecture & Technical Design](Architecture-&-Technical-Design) | [Data-Driven Job Search Strategy →](Data‐Driven-Job-Search-Strategy)
