@@ -8,6 +8,7 @@ Career Intelligence is a Rails 8 monolith built on PostgreSQL, using Hotwire for
 
 ```
 User
+├── CommunityPulseVotes (public, anonymous widget data)
 ├── Companies
 │   ├── Contacts
 │   ├── Opportunities
@@ -28,6 +29,7 @@ User
 - `Opportunity` is the central model, connecting to technologies, interviews, STAR stories, and resource sheets
 - `Technology` is a shared reference table (75 entries, 6 categories) linked to opportunities via a join table
 - `StarStory` connects to multiple opportunities through `StarStoryOpportunity`
+- `CommunityPulseVote` captures anonymous public poll votes and broadcasts live updates via Turbo Streams
 
 ---
 
@@ -168,11 +170,19 @@ current_or_demo_user.star_stories
 - Write operations (POST, PATCH, DELETE) are blocked for unauthenticated users via `require_authentication_for_writes`
 - Demo visitors see real seed data but cannot modify anything
 
+### Admin-Only Pulse Readout
+
+- `admin_user?` currently maps to: signed-in user and not demo user
+- `/admin/community-pulse` is restricted by controller guards (`authenticate_user!` + `require_admin_user`)
+- Demo users are redirected back to dashboard with an access alert
+- This page exposes aggregate-only analytics (daily topic counts and 7-day breakdown)
+
 ---
 
 ## Frontend Architecture
 
 - **Hotwire (Turbo + Stimulus)** — SPA-like page transitions without a JavaScript framework
+- **Turbo Streams (Community Pulse)** — Public sign-in widget streams live updates for totals and recent activity
 - **Tailwind CSS 4** — Utility-first CSS framework with custom component layer for dashboard grids and role-focus layouts
 - **Responsive Design** — Adaptive layouts via Tailwind breakpoints (`md:`, `lg:`), hidden columns on mobile, viewport-relative table heights
 - **Importmap** — ES module loading without a bundler (no Webpack/esbuild)
@@ -214,14 +224,16 @@ Route 53 (mycareerintel.com)
 
 ### Observability
 
-| Tool      | Gem          | Purpose                                                                |
-| --------- | ------------ | ---------------------------------------------------------------------- |
-| Sentry    | sentry-rails | Exception tracking, error grouping, and alerting in staging/production |
-| AppSignal | appsignal    | Performance monitoring, throughput, error rates, and host metrics      |
-| Bullet    | bullet       | N+1 query and unused eager load detection (development only)           |
+| Tool        | Gem          | Purpose                                                                |
+| ----------- | ------------ | ---------------------------------------------------------------------- |
+| Sentry      | sentry-rails | Exception tracking, error grouping, and alerting in staging/production |
+| Honeybadger | honeybadger  | Exception tracking and uptime/insights monitoring in production        |
+| AppSignal   | appsignal    | Performance monitoring, throughput, error rates, and host metrics      |
+| Bullet      | bullet       | N+1 query and unused eager load detection (development only)           |
 
 - Sentry is configured via `config/initializers/sentry.rb` with DSN and environment sourced from env vars (`SENTRY_DSN`, `SENTRY_ENVIRONMENT`).
-- AppSignal is configured entirely via env vars (`APPSIGNAL_PUSH_API_KEY`, `APPSIGNAL_APP_NAME`, `APPSIGNAL_ENVIRONMENT`).
+- Honeybadger is configured via `config/honeybadger.yml` with API key sourced from env vars (`HONEYBADGER_API_KEY`) and environment inferred from `Rails.env`.
+- AppSignal is configured entirely via env vars (`APPSIGNAL_PUSH_API_KEY`, `APPSIGNAL_APP_NAME`, `APPSIGNAL_APP_ENV`).
 - Bullet is enabled in `config/environments/development.rb` with browser alerts, Rails logger output, and page footer warnings.
 
 ---
