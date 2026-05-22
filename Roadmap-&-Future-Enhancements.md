@@ -12,6 +12,8 @@ Planned improvements for Career Intelligence, roughly prioritized by impact and 
 
 **Why:** The sign-in page is the first impression for visitors. A professional login page strengthens the portfolio presentation and matches the quality of the rest of the app.
 
+**Progress update (May 2026):** A public-facing Live Community Pulse widget now runs on the sign-in page with Turbo Streams, including one-tap voting, live totals/activity updates, and burst rate limiting.
+
 ---
 
 ## Medium-Term
@@ -107,6 +109,18 @@ Full mobile-responsive refactoring using Tailwind CSS 4 utility classes:
 - **Index Tables** — Secondary columns hidden on small screens (`hidden md:table-cell`) across all five index views (Contacts, Opportunities, Interview Sessions, Resource Sheets, STAR Stories)
 - **Sticky Table Headers** — All index tables have fixed headers with scrollable data and viewport-relative heights (60vh → 70vh → 80vh)
 - **CI Pipeline** — Tailwind build step added to GitHub Actions workflow
+
+### Live Community Pulse (Hotwire)
+
+**Completed:** May 2026
+
+Public-facing real-time interaction on the sign-in page:
+
+- **One-tap poll widget** with anonymous vote options
+- **Turbo Stream broadcasts** update totals and recent activity in real time
+- **Live-update animation** on stream replacement for immediate visual feedback
+- **Burst rate limit guard** on vote endpoint (5 requests / 10 minutes per IP)
+- **Admin readout page** at `/admin/community-pulse` with daily topic counts and 7-day breakdown
 
 ---
 
